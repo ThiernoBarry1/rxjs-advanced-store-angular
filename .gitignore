@@ -1,0 +1,87 @@
+# Logs
+
+logs
+_.log
+npm-debug.log_
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log\*
+
+# Runtime
+
+pids
+_.pid
+_.seed
+\*.pid.lock
+
+# Coverage
+
+coverage/
+.nyc_output/
+
+# Angular
+
+.angular/
+dist/
+out-tsc/
+tmp/
+
+# Dependencies
+
+node_modules/
+
+# IDE
+
+.vscode/
+.idea/
+\*.iml
+
+# OS
+
+.DS_Store
+Thumbs.db
+
+# Environment
+
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Angular environment files (si tu ne veux pas les versionner)
+
+# src/environments/\*.local.ts
+
+# Cache
+
+.cache/
+.eslintcache
+.stylelintcache
+
+# Package managers
+
+.pnpm-store/
+.npm/
+
+# Yarn
+
+.yarn/\*
+!.yarn/releases
+!.yarn/plugins
+!.yarn/sdks
+!.yarn/versions
+
+# TypeScript
+
+\*.tsbuildinfo
+
+# Firebase
+
+.firebase/
+
+# Misc
+
+_.tmp
+_.swp
+\*.swo

@@ -1,0 +1,128 @@
+.page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 24px;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.hero {
+  padding: 28px;
+  border-radius: 24px;
+  background: #111827;
+  color: white;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #93c5fd;
+  font-size: 12px;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 42px;
+}
+
+.composer,
+.toolbar,
+.stats {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.composer input {
+  flex: 1;
+  min-width: 260px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  background: #2563eb;
+  color: white;
+  font-weight: 700;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.filters button,
+.ghost {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.filters button.active {
+  background: #111827;
+  color: white;
+}
+
+.stats span {
+  background: #f3f4f6;
+  padding: 10px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.error {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.loading,
+.empty {
+  color: #6b7280;
+}
+
+.todos {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.todos li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: white;
+}
+
+.todos label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: 700;
+}
+
+.todos li.done span {
+  text-decoration: line-through;
+  color: #6b7280;
+}
+
+.todos small {
+  color: #6b7280;
+}
+
+.delete {
+  background: #ef4444;
+}

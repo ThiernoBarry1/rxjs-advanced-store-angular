@@ -1,0 +1,57 @@
+<section class="page" *ngIf="vm$ | async as vm">
+  <header class="hero">
+    <p class="eyebrow">Angular + RxJS</p>
+    <h1>Mini Store maison</h1>
+    <p>
+      Exemple avancé avec objets, actions typées, dispatch, selectors, reducer, facade et effects RxJS.
+    </p>
+  </header>
+
+  <form class="composer" (ngSubmit)="addTodo()">
+    <input
+      name="title"
+      [(ngModel)]="title"
+      placeholder="Ajouter une tâche... essaie aussi le mot error"
+      autocomplete="off"
+    />
+    <button type="submit" [disabled]="vm.loading">Ajouter</button>
+  </form>
+
+  <div class="error" *ngIf="vm.error as error">
+    {{ error }}
+  </div>
+
+  <div class="toolbar">
+    <div class="filters">
+      <button [class.active]="vm.filter === 'all'" (click)="setFilter('all')">Toutes</button>
+      <button [class.active]="vm.filter === 'active'" (click)="setFilter('active')">Actives</button>
+      <button [class.active]="vm.filter === 'completed'" (click)="setFilter('completed')">Terminées</button>
+    </div>
+
+    <button class="ghost" (click)="clearCompleted()">Nettoyer terminées</button>
+  </div>
+
+  <div class="stats">
+    <span>Total: {{ vm.stats.total }}</span>
+    <span>Actives: {{ vm.stats.active }}</span>
+    <span>Terminées: {{ vm.stats.completed }}</span>
+  </div>
+
+  <p class="loading" *ngIf="vm.loading">Chargement en cours...</p>
+
+  <ul class="todos">
+    <li *ngFor="let todo of vm.todos" [ngClass]="{ done: todo.completed }">
+      <label>
+        <input type="checkbox" [checked]="todo.completed" (change)="toggleTodo(todo.id)" />
+        <span>{{ todo.title }}</span>
+      </label>
+
+      <small>{{ todo.createdAt | date: 'short' }}</small>
+      <button class="delete" (click)="deleteTodo(todo.id)">Supprimer</button>
+    </li>
+  </ul>
+
+  <p class="empty" *ngIf="!vm.loading && vm.todos.length === 0">
+    Aucune tâche pour ce filtre.
+  </p>
+</section>
